@@ -7,14 +7,12 @@ struct organisation
     char laoction[100];
     char ownr[100];
     int totalEmployees;
-    float annualRevenue;
 };
 struct Employee
 {
     int id;
     char name [100];
     char department [50];
-    char position[50];
     float salary;
 };
 
@@ -31,8 +29,6 @@ void inputOrganisation(){
     scanf(" %[^\n]", org.ownr);
     printf("Total Employees   : ");
     scanf("%d", &org.totalEmployees);
-    printf("Annual Revenue    : ");
-    scanf("%f", &org.annualRevenue);
 }
 
 void inputEmployee(){
@@ -46,9 +42,7 @@ void inputEmployee(){
     scanf(" %[^\n]", emp[empCount].name);
     printf("Department     : ");
     scanf(" %[^\n]", emp[empCount].department);
-    printf("Position       : ");
-    scanf(" %[^\n]", emp[empCount].position);
-    printf("Salary         : ");
+    printf("Salary          :");
     scanf("%f", &emp[empCount].salary);
     empCount++;
     printf("\nEmployee added successfully!\n");
@@ -61,7 +55,6 @@ void showOrganisation(){
     printf("Owner         : %s\n", org.ownr);
     printf("Total Staff   : %d\n", org.totalEmployees);
     printf("Added Staff   : %d\n", empCount);
-    printf("Annual Revenue: %.2f\n", org.annualRevenue);
 }
 
 void showEmployees(){
@@ -71,22 +64,10 @@ void showEmployees(){
         return;
     }
     printf("\n--- Employee List ---\n");
-    printf("%-6s %-20s %-14s %-12s %10s\n", "ID", "NAME", "DEPARTMENT", "POSITION", "SALARY");
+    printf("%-6s %-20s %-14s %-16s\n", "ID", "NAME", "DEPARTMENT","SALARY");
     for(i = 0; i < empCount; i++){
-        printf("%-6d %-20s %-14s %-12s %10.2f\n",
-               emp[i].id, emp[i].name, emp[i].department, emp[i].position, emp[i].salary);
-    }
-}
-
-void totalSalary(){
-    int i;
-    float sum = 0;
-    for(i = 0; i < empCount; i++){
-        sum += emp[i].salary;
-    }
-    printf("\nTotal Salary of %d employee(s): %.2f\n", empCount, sum);
-    if(empCount > 0){
-        printf("Average Salary              : %.2f\n", sum / empCount);
+        printf("%-6d %-20s %-14s %-16.2f\n",
+               emp[i].id, emp[i].name, emp[i].department, emp[i].salary);
     }
 }
 
@@ -97,7 +78,6 @@ int main(){
     printf("2. Add Employee\n");
     printf("3. Show Organisation Details\n");
     printf("4. Show Employee List\n");
-    printf("5. Total & Average Salary\n");
     printf("0. Exit\n");
 
     do{
@@ -109,7 +89,6 @@ int main(){
             case 2: inputEmployee();         break;
             case 3: showOrganisation();     break;
             case 4: showEmployees();         break;
-            case 5: totalSalary();           break;
             case 0: printf("Farewell!\n");     break;
             default: printf("Invalid choice!\n");
         }
@@ -117,3 +96,4 @@ int main(){
 
     return 0;
 }
+
