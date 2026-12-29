@@ -73,6 +73,7 @@ void showEmployees(){
 
 int main(){
     int choice;
+do{
     printf("===== Organisation Management System =====\n");
     printf("1. Enter Organisation Details\n");
     printf("2. Add Employee\n");
@@ -80,7 +81,6 @@ int main(){
     printf("4. Show Employee List\n");
     printf("0. Exit\n");
 
-    do{
         printf("\nEnter your choice: ");
         scanf("%d", &choice);
 
